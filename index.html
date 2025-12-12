@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Nusantara Budaya: Kearifan Lokal untuk Masa Depan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght0;400;600;700;800&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="welcome-popup" class="futuristic-popup">
+        <div class="popup-content">
+            <div class="cube-welcome"></div>
+            <h1>WELCOME TO THE NEXUS OF KNOWLEDGE</h1>
+            <p>Sambutlah energi. Jelajahi pengetahuan lestari dan futuristik yang membentuk masa depan Nusantara.</p>
+        </div>
+    </div>
+
+    <div id="loading-popup" class="futuristic-popup" style="display: none;">
+        <div class="popup-content loading-content">
+            <div class="cube-loading"></div>
+            <h1>MEMUAT JEJAK LESTARI...</h1>
+            <p>Mempersiapkan pengalaman imersif Anda.</p>
+        </div>
+    </div>
+    
+    <nav class="navbar">
+        <div class="logo">
+            <a href="#hero-video-container"><span class="neon-green">Nusantara</span> Budaya</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features-section" class="nav-link-item">FITUR INTI</a></li>
+            <li><a href="#wawasan-section" class="nav-link-item">WAWASAN FUTURISTIK</a></li>
+            <li><a href="#inovasi-section" class="nav-link-item">INOVASI TEKNO</a></li>
+            <li><a href="#quiz-section" class="nav-link-item">KUIS INTERAKTIF</a></li>
+        </ul>
+    </nav>
+
+    <header id="hero-video-container" class="hero-video-container">
+        <video autoplay muted loop id="heroVideo">
+            <source src="WONDERLAND.mp4" type="video/mp4">
+            Video Anda tidak didukung.
+        </video>
+        <div class="hero-overlay">
+            <p id="greeting-text" class="greeting-text"></p>
+            <div class="animated-title-container">
+                <h1 class="neon-text-title" id="main-title-1">Nusantara Budaya: Kearifan Lokal</h1>
+                <h1 class="neon-text-title" id="main-title-2">untuk Masa Depan</h1>
+            </div>
+            
+            <p class="main-tagline">Menyingkap Jejak Lestari dari Tradisi Leluhur hingga Inovasi Teknologi Hijau. Portal Terbaik untuk Mengubah Pengetahuan menjadi Aksi.</p>
+            <button class="cta-button" onclick="document.getElementById('features-section').scrollIntoView({ behavior: 'smooth' })">JELAJAHI INTI PLATFORM</button>
+        </div>
+    </header>
+
+    <section id="features-section" class="features-section">
+        <h2>Fitur Inti: Interaktif & Inspiratif</h2>
+        <div class="features-grid">
+            
+            <div class="feature-card" data-feature="sejarah">
+                <i class="icon-map">📜</i>
+                <h3>Sejarah Pilar Energi Lokal</h3>
+                <p>Jelajahi garis waktu evolusi energi dari tradisi hingga modernisasi.</p>
+                <button class="expand-btn">Lihat Detail</button>
+            </div>
+            
+            <div class="feature-card" data-feature="peta">
+                <i class="icon-map">🗺️</i>
+                <h3>Peta Jejak Energi Lokal</h3>
+                <p>Temukan studi kasus desa mandiri energi di seluruh Indonesia.</p>
+                <button class="expand-btn">Lihat Detail</button>
+            </div>
+            <div class="feature-card" data-feature="karbon">
+                <i class="icon-carbon">🧪</i>
+                <h3>Kalkulator Jejak Karbon Nusantara</h3>
+                <p>Hitung emisi Anda & bandingkan dengan gaya hidup lestari adat.</p>
+                <button class="expand-btn">Lihat Detail</button>
+            </div>
+            <div class="feature-card" data-feature="ensiklopedia">
+                <i class="icon-book">📚</i>
+                <h3>Ensiklopedia Energi Adat</h3>
+                <p>Dokumentasi mendalam kearifan lokal terkait energi terbarukan.</p>
+                <button class="expand-btn">Lihat Detail</button>
+            </div>
+            <div class="feature-card" data-feature="virtual">
+                <i class="icon-vr">👓</i>
+                <h3>Jalur Adat Virtual 360°</h3>
+                <p>Pengalaman imersif mengunjungi lokasi energi lestari kearifan lokal.</p>
+                <button class="expand-btn">Lihat Detail</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="wawasan-section" class="wawasan-section">
+        <h2 class="neon-green">Wawasan Energi Futuristik: Melampaui Batas</h2>
+        <div class="wawasan-grid">
+            <div class="wawasan-card" data-wawasan="grid">
+                <i class="icon-grid">🌐</i>
+                <h3>Smart Grid & Integrasi IoT</h3>
+                <p>Jaringan listrik cerdas dan koneksi internet of Things dalam manajemen energi.</p>
+                <button class="expand-btn-wawasan">Telusuri Data</button>
+            </div>
+            <div class="wawasan-card" data-wawasan="h2">
+                <i class="icon-h2">💧</i>
+                <h3>Ekonomi Hidrogen Biru/Hijau</h3>
+                <p>Potensi Indonesia sebagai produsen hidrogen bersih masa depan.</p>
+                <button class="expand-btn-wawasan">Telusuri Data</button>
+            </div>
+            <div class="wawasan-card" data-wawasan="fusion">
+                <i class="icon-fusion">⚛️</i>
+                <h3>Energi Fusi: Solusi Abadi</h3>
+                <p>Perkembangan terbaru dan harapan energi terbersih di dunia.</p>
+                <button class="expand-btn-wawasan">Telusuri Data</button>
+            </div>
+            <div class="wawasan-card" data-wawasan="ai">
+                <i class="icon-ai">🤖</i>
+                <h3>AI & Energi Prediktif</h3>
+                <p>Penggunaan Kecerdasan Buatan untuk optimalisasi dan prediksi kebutuhan energi.</p>
+                <button class="expand-btn-wawasan">Telusuri Data</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="inovasi-section" class="inovasi-section">
+        <h2 class="neon-green">Inovasi Teknologi Terbarukan: Masa Depan Dini</h2>
+        <div class="inovasi-grid">
+            <div class="inovasi-card" data-inovasi="egs">
+                <h3>Geotermal Enhanced (EGS)</h3>
+                <p>Panas Bumi Jaringan Tertutup untuk energi non-tradisional.</p>
+                <button class="expand-btn-inovasi">Detail Teknis</button>
+            </div>
+            <div class="inovasi-card" data-inovasi="perovskite">
+                <h3>Sel Surya Perovskite</h3>
+                <p>Generasi baru fotovoltaik dengan efisiensi dan biaya rendah.</p>
+                <button class="expand-btn-inovasi">Detail Teknis</button>
+            </div>
+            <div class="inovasi-card" data-inovasi="bess">
+                <h3>BESS (Battery Storage)</h3>
+                <p>Sistem penyimpanan energi, jantung dari jaringan cerdas.</p>
+                <button class="expand-btn-inovasi">Detail Teknis</button>
+            </div>
+            <div class="inovasi-card" data-inovasi="wind">
+                <h3>Floating Wind Turbine</h3>
+                <p>Angin Laut Dalam: Potensi energi lepas pantai Indonesia.</p>
+                <button class="expand-btn-inovasi">Detail Teknis</button>
+            </div>
+        </div>
+    </section>
+    
+    <section id="quiz-section" class="quiz-section">
+        <h2 class="neon-green">Kuis Interaktif: Uji Pengetahuan Nusantara Energi Anda</h2>
+        <div class="quiz-container">
+            <p>Uji pemahaman Anda tentang kearifan lokal dan inovasi energi terbarukan Indonesia. Ada 15 soal menarik yang menanti!</p>
+            <button class="start-quiz-btn">MULAI KUIS SEKARANG 🚀</button>
+            <div id="quiz-area" class="quiz-area" style="display: none;">
+            </div>
+            <div id="quiz-result" class="quiz-result" style="display: none;">
+            </div>
+        </div>
+    </section>
+
+    <div id="feature-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">×</span>
+            <h3 id="modal-title"></h3>
+            <div class="modal-main-content">
+                <div id="modal-description" contenteditable="true" class="editable-content"></div>
+                <div id="street-view-container" style="display: none; margin-top: 30px; height: 400px; background-color: #eee; border-radius: 10px;">
+                    <h4>Google Street View/Peta 360°</h4>
+                    <iframe id="street-view-iframe" width="100%" height="350" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+                </div>
+                <button class="save-edit-btn" style="display: none;">SIMPAN PERUBAHAN</button>
+            </div>
+            <div class="image-gallery-container">
+                <h4>Galeri Pendukung</h4>
+                <div id="image-gallery" class="image-gallery">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="video-intro-modal" class="modal">
+        <div class="modal-content modal-video-intro">
+            <span class="close-button-video">×</span>
+            <h3 style="color: white; margin-bottom: 20px;">🎬 Pengantar Perjalanan Nusantara Budaya</h3>
+            <div class="video-placeholder">
+                <iframe width="100%" height="450" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                <p style="color: #ccc; margin-top: 10px;">(Ganti URL YouTube ini dengan video pengantar materi Anda yang sebenarnya)</p>
+            </div>
+            <button class="cta-button skip-intro-btn">SKIP INTRO & LANJUTKAN</button>
+        </div>
+    </div>
+
+    <div id="quiz-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button-quiz">×</span>
+            <h3 class="quiz-modal-title">Nusantara Energi Quiz</h3>
+            <div id="quiz-display">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4 class="neon-green">Tentang Kami</h4>
+                <p>Platform interaktif yang mendokumentasikan kearifan energi lokal dan mendorong inovasi teknologi hijau di Indonesia.</p>
+            </div>
+            <div class="footer-column">
+                <h4 class="neon-green">Sumber Video Utama</h4>
+                <p>Video utama adalah cuplikan visual atmosferis yang digunakan untuk menciptakan kesan futuristik dan mendalam. Video bersifat ilustratif untuk konten edukasi.</p>
+            </div>
+            <div class="footer-column">
+                <h4 class="neon-green">Tautan Cepat</h4>
+                <ul>
+                    <li><a href="#features-section">Fitur Inti</a></li>
+                    <li><a href="#wawasan-section">Wawasan Futuristik</a></li>
+                    <li><a href="#inovasi-section">Inovasi Teknologi</a></li>
+                    <li><a href="#quiz-section">Kuis</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="neon-green">Kontak</h4>
+                <p>Email: <a href="mailto:info@nusantaraenergi.id">info@smatajaya.id</a></p>
+                <p>Kediri, Indonesia</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Nusantara Budaya. Jejak Lestari Berkelas. | Didesain oleh kelas X3 SMATAJAYA.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

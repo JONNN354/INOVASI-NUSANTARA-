@@ -1,0 +1,961 @@
+/* RESET dan FONT */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Menggunakan Orbitron untuk Judul Futuristik */
+    font-family: 'Poppins', sans-serif; 
+    line-height: 1.7;
+    /* Latar belakang Neumorphism: Abu-abu kebiruan lembut */
+    background-color: #f0f3f6; 
+    color: #333;
+    transition: background-color 0.5s;
+}
+
+/* Warna Kunci Futuristik */
+:root {
+    --color-primary: #008f5d; /* Hijau Energi */
+    --color-accent: #FFD700; /* Emas */
+    --color-background: #f0f3f6;
+    --shadow-light: #ffffff;
+    --shadow-dark: #d9dce1;
+    --neon-green: #39FF14; /* Warna Neon Utama */
+    --dark-bg: #1a1a2e; /* Latar Belakang Gelap untuk Kontras Neon */
+}
+
+.neon-green {
+    color: var(--neon-green);
+    text-shadow: 0 0 5px rgba(57, 255, 20, 0.5), 0 0 10px rgba(57, 255, 20, 0.5);
+}
+
+/* --- NAVIGASI BAR FUTURISTIK --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(18, 25, 30, 0.9); /* Latar belakang gelap transparan */
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.logo a {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.logo .neon-green {
+    color: var(--neon-green);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link-item {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    position: relative;
+    padding: 5px 0;
+    transition: all 0.3s ease;
+}
+
+/* Efek Hover Ekstrem Neon (Sinar) */
+.nav-link-item:hover {
+    color: var(--neon-green);
+    text-shadow: 0 0 8px var(--neon-green), 0 0 15px var(--neon-green);
+    transform: translateY(-2px);
+}
+
+.nav-link-item::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--neon-green);
+    box-shadow: 0 0 10px var(--neon-green);
+    transition: width 0.4s ease-in-out;
+}
+
+.nav-link-item:hover::after {
+    width: 100%;
+}
+
+/* --- POP-UP UMUM (WELCOME & LOADING) --- */
+.futuristic-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--dark-bg); /* Latar Belakang Gelap */
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+
+.popup-content {
+    text-align: center;
+    padding: 40px;
+    border-radius: 20px;
+    border: 3px solid var(--neon-green);
+    box-shadow: 0 0 30px rgba(57, 255, 20, 0.7);
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    animation: pulseBorder 1.5s infinite alternate; 
+}
+
+@keyframes pulseBorder {
+    from { box-shadow: 0 0 15px rgba(57, 255, 20, 0.5); }
+    to { box-shadow: 0 0 30px rgba(57, 255, 20, 1); }
+}
+
+.popup-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green);
+    animation: textFlicker 0.1s infinite alternate; 
+}
+
+.popup-content p {
+    font-size: 1.1rem;
+    color: #aaffaa;
+}
+
+@keyframes textFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { color: var(--neon-green); text-shadow: 0 0 4px var(--neon-green); }
+    20%, 24%, 55% { color: #fff; text-shadow: none; }
+}
+
+/* Animasi Cube untuk Welcome */
+.cube-welcome {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 20px;
+    border: 5px solid var(--neon-green);
+    transform: rotate(45deg);
+    animation: rotateCube 2s infinite linear;
+}
+
+/* --- ANIMASI LOADING KUBUS 3D BARU --- */
+.loading-content {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+    animation: pulseBorderGold 1.5s infinite alternate; 
+}
+
+@keyframes pulseBorderGold {
+    from { box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); }
+    to { box-shadow: 0 0 30px rgba(255, 215, 0, 1); }
+}
+
+.cube-loading {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    transform-style: preserve-3d;
+    animation: spinCube 4s infinite linear;
+}
+
+.cube-loading:before, .cube-loading:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 5px solid var(--color-accent);
+    box-sizing: border-box;
+}
+
+.cube-loading:before {
+    transform: rotateX(45deg) rotateY(45deg) translateZ(-30px);
+}
+
+.cube-loading:after {
+    transform: rotateX(45deg) rotateY(45deg) translateZ(30px);
+}
+
+@keyframes spinCube {
+    0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+}
+
+/* --- HEADER & VIDEO --- */
+.hero-video-container {
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 80px; 
+}
+
+#heroVideo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    background: rgba(18, 25, 30, 0.9); 
+    padding: 50px 70px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(57, 255, 20, 0.4); 
+    border: 1px solid rgba(57, 255, 20, 0.3);
+    max-width: 80%;
+    animation: slideInDown 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@keyframes slideInDown {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.greeting-text {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--color-accent); 
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+/* Container untuk Judul 2 Baris */
+.animated-title-container {
+    margin-bottom: 20px;
+}
+
+.neon-text-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem; 
+    font-weight: 700;
+    color: var(--neon-green); 
+    text-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+    margin: 5px 0;
+    /* Animasi Melayang */
+    animation: floatingTitle 4s infinite ease-in-out;
+}
+
+#main-title-1 {
+    animation-delay: 0s; /* Tanpa delay */
+}
+
+#main-title-2 {
+    animation-delay: 0.5s; /* Sedikit delay untuk efek dinamis */
+}
+
+@keyframes floatingTitle {
+    0% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-8px) scale(1.02); }
+    100% { transform: translateY(0px) scale(1); }
+}
+
+.main-tagline {
+    font-size: 1.25rem;
+    margin-bottom: 35px;
+    font-weight: 300;
+    color: #ccc;
+    animation: fadeIn 2s 1s forwards; 
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.cta-button {
+    background-color: var(--color-primary); 
+    color: white;
+    padding: 18px 40px;
+    border: none;
+    border-radius: 50px; 
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.5), inset -5px -5px 10px rgba(255, 255, 255, 0.1);
+}
+
+.cta-button:hover {
+    background-color: #00734a;
+    transform: scale(1.05);
+    box-shadow: 8px 8px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* --- MODAL VIDEO INTRO KHUSUS --- */
+.modal-video-intro {
+    background: #12191e;
+    max-width: 900px;
+    border: 3px solid var(--neon-green);
+    padding: 30px;
+}
+
+.modal-video-intro .close-button-video {
+    color: white;
+    font-size: 35px;
+    margin-top: -10px;
+    margin-right: -10px;
+    transition: color 0.4s, transform 0.4s;
+}
+
+.modal-video-intro .close-button-video:hover {
+    color: #ff5555; /* Merah untuk menutup/skip */
+}
+
+.skip-intro-btn {
+    background-color: #ff5555;
+    color: white;
+    border-radius: 5px;
+    font-size: 1rem;
+    padding: 10px 20px;
+    margin-top: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 10px rgba(255, 85, 85, 0.7);
+}
+
+.skip-intro-btn:hover {
+    background-color: #cc4444;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 85, 85, 1);
+}
+
+/* Tambahkan styling Street View Container */
+#street-view-container h4 {
+    color: #333;
+    margin-bottom: 10px;
+    font-family: 'Orbitron', sans-serif;
+    text-align: left;
+}
+
+
+/* --- SELEBIHNYA PERTAHANKAN GAYA CSS LAMA --- */
+/* ... (Fitur, Wawasan, Inovasi, Kuis, Modal Umum, Footer) ... */
+
+/* --- BAGIAN UMUM (Neumorphism Card) --- */
+.features-section, .wawasan-section, .inovasi-section, .quiz-section {
+    padding: 100px 5%;
+    text-align: center;
+    background-color: var(--color-background);
+}
+
+.features-section h2, .wawasan-section h2, .inovasi-section h2, .quiz-section h2 {
+    font-size: 3.5rem;
+    color: #333;
+    margin-bottom: 60px;
+    font-weight: 700;
+    position: relative;
+    font-family: 'Orbitron', sans-serif;
+    color: #333;
+}
+
+.features-section h2::after, .wawasan-section h2::after, .inovasi-section h2::after, .quiz-section h2::after {
+    content: '';
+    width: 120px;
+    height: 6px;
+    background-color: var(--color-accent); 
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+    box-shadow: 0 0 10px var(--color-accent);
+}
+
+.features-grid, .wawasan-grid, .inovasi-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* Neumorphism Card Style (Fitur Inti) */
+.feature-card {
+    background-color: var(--color-background);
+    padding: 40px;
+    border-radius: 20px;
+    width: 340px;
+    text-align: center;
+    /* Neumorphism Shadow */
+    box-shadow: 10px 10px 20px var(--shadow-dark), -10px -10px 20px var(--shadow-light);
+    transition: all 0.5s ease-in-out;
+    cursor: pointer;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px) scale(1.02); 
+    /* Neumorphism Shadow "Hover" yang lebih halus */
+    box-shadow: 15px 15px 30px var(--shadow-dark), -15px -15px 30px var(--shadow-light), 0 0 20px rgba(0, 143, 93, 0.5); /* Sinar hijau */
+}
+
+.feature-card i {
+    font-size: 4.5rem;
+    display: block;
+    margin-bottom: 25px;
+    color: var(--color-primary); 
+    text-shadow: 0 0 15px rgba(0, 143, 93, 0.4);
+    animation: floatIcon 3s infinite alternate;
+}
+
+@keyframes floatIcon {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-5px); }
+}
+
+.feature-card h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.expand-btn {
+    /* Tombol Neumorphism Standar */
+    background-color: var(--color-background);
+    color: #333;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+}
+
+.expand-btn:hover {
+    color: var(--color-primary);
+    /* Neumorphism Button Pressed Look */
+    box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+}
+
+/* --- Wawasan Energi Futuristik & Inovasi (Widget Unik) --- */
+.wawasan-section {
+    background-color: #e6e9ed; /* Warna kontras untuk bagian ini */
+}
+
+.wawasan-card, .inovasi-card {
+    background: linear-gradient(135deg, #2a2a44, #1a1a2e); /* Gradien gelap futuristik */
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 320px;
+    text-align: center;
+    border: 1px solid var(--neon-green);
+    box-shadow: 0 0 25px rgba(57, 255, 20, 0.5);
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.wawasan-card::before, .inovasi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(57, 255, 20, 0.1);
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.wawasan-card:hover, .inovasi-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 0 40px var(--neon-green);
+}
+
+.wawasan-card:hover::before, .inovasi-card:hover::before {
+    opacity: 1;
+}
+
+.wawasan-card i {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 15px;
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green);
+    position: relative;
+    z-index: 1;
+}
+
+.wawasan-card h3, .inovasi-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    color: #fff;
+}
+
+.wawasan-card p, .inovasi-card p {
+    color: #aaa;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    position: relative;
+    z-index: 1;
+}
+
+.expand-btn-wawasan, .expand-btn-inovasi {
+    /* Tombol Dark Mode Neon */
+    background-color: var(--neon-green);
+    color: #1a1a2e;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px var(--neon-green);
+    position: relative;
+    z-index: 1;
+}
+
+.expand-btn-wawasan:hover, .expand-btn-inovasi:hover {
+    background-color: #00CC00;
+    box-shadow: 0 0 20px #00CC00;
+    transform: scale(1.05);
+}
+
+/* --- KUIS INTERAKTIF FUTURISTIK --- */
+.quiz-section {
+    background-color: var(--dark-bg);
+    color: white;
+}
+
+.quiz-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #2a2a44;
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid var(--neon-green);
+    box-shadow: 0 0 30px rgba(57, 255, 20, 0.6);
+}
+
+.start-quiz-btn {
+    background-color: var(--color-accent);
+    color: #1a1a2e;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    font-weight: 800;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.start-quiz-btn:hover {
+    background-color: #ffd700;
+    box-shadow: 0 0 20px var(--color-accent);
+    transform: scale(1.05);
+}
+
+.quiz-area {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.question-box {
+    background: #3a3a5a;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--neon-green);
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.4);
+}
+
+.question-box p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.answer-option {
+    display: block;
+    background: #4a4a6e;
+    color: white;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.answer-option:hover {
+    background-color: #5a5a8e;
+    transform: translateX(5px);
+    box-shadow: 0 0 5px var(--neon-green);
+}
+
+.correct {
+    background-color: #008f5d !important;
+    color: white;
+    border: 1px solid var(--neon-green);
+    animation: correctFlash 0.5s;
+}
+.incorrect {
+    background-color: #d82b2b !important;
+    color: white;
+    border: 1px solid #d82b2b;
+}
+
+@keyframes correctFlash {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Styling Khusus Hasil Kuis Motivasi */
+.quiz-result h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--color-accent);
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+.quiz-result p.motivasi {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #fff;
+    border-left: 4px solid var(--neon-green);
+    padding: 10px 0 10px 15px;
+}
+
+/* --- MODAL (Pop-up Premium Futuristik) --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.95); 
+    backdrop-filter: blur(10px); 
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 3% auto; 
+    padding: 50px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 1200px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 50px rgba(57, 255, 20, 0.6);
+    position: relative;
+    animation: fadeInScale 0.7s cubic-bezier(0.19, 1, 0.22, 1) both;
+    border: 5px solid var(--neon-green);
+}
+
+@keyframes fadeInScale {
+    from {opacity: 0; transform: scale(0.8);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+.close-button, .close-button-quiz, .close-button-video {
+    color: #555;
+    float: right;
+    font-size: 40px;
+    font-weight: lighter;
+    transition: color 0.4s, transform 0.4s;
+    line-height: 1;
+}
+
+.close-button:hover, .close-button:focus,
+.close-button-quiz:hover, .close-button-quiz:focus,
+.close-button-video:hover, .close-button-video:focus {
+    color: var(--neon-green); 
+    text-shadow: 0 0 10px var(--neon-green);
+    transform: rotate(180deg) scale(1.2); 
+    cursor: pointer;
+}
+
+#modal-title {
+    color: var(--color-primary);
+    font-size: 2.8rem;
+    border-bottom: 4px solid var(--color-accent); 
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-weight: 800;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Konten yang Dapat Diedit */
+.modal-main-content {
+    background-color: var(--color-background);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: inset 3px 3px 8px var(--shadow-dark), inset -3px -3px 8px var(--shadow-light);
+    text-align: left;
+}
+
+.editable-content {
+    border: none; 
+    padding: 15px;
+    margin-bottom: 20px;
+    min-height: 250px; 
+    background-color: transparent;
+    line-height: 1.8;
+}
+
+.editable-content:focus {
+    outline: 2px solid var(--neon-green);
+}
+
+.save-edit-btn {
+    /* Tombol Simpan Futuristik */
+    background: linear-gradient(45deg, #008f5d, #00cc00);
+    color: #fff;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-weight: 700;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 15px rgba(0, 143, 93, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    animation: neonGlow 1.5s infinite alternate;
+}
+
+@keyframes neonGlow {
+    from { box-shadow: 0 0 10px rgba(0, 143, 93, 0.5), 0 0 0 rgba(0, 143, 93, 0); }
+    to { box-shadow: 0 0 20px rgba(0, 143, 93, 1), 0 0 5px rgba(0, 143, 93, 0.8); }
+}
+
+.save-edit-btn:hover {
+    background: linear-gradient(45deg, #00cc00, #008f5d);
+    transform: scale(1.05);
+}
+
+
+/* GALERI PENDUKUNG */
+.image-gallery-container {
+    margin-top: 50px;
+}
+.image-gallery-container h4 {
+    margin-bottom: 25px;
+    color: var(--color-primary);
+    text-align: left;
+    font-size: 1.8rem;
+    border-bottom: 2px dashed var(--color-accent);
+    padding-bottom: 10px;
+    font-weight: 600;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.image-gallery {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.gallery-item {
+    flex: 1 1 300px;
+    max-width: 350px;
+    overflow: hidden;
+    border-radius: 15px;
+    transition: all 0.5s ease;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border: 3px solid rgba(0, 143, 93, 0.2);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gallery-item img:hover {
+    transform: scale(1.15) rotate(1deg);
+    filter: brightness(1.1);
+}
+
+/* Kalkulator Karbon Detail Style */
+.carbon-calculator-box {
+    background: #e0e4e9;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: inset 4px 4px 8px #c8c8c8, inset -4px -4px 8px #ffffff;
+    text-align: left;
+    margin-top: 20px;
+}
+.carbon-calculator-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+}
+.carbon-calculator-box button {
+    background-color: var(--color-accent);
+    color: #333;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 700;
+    transition: all 0.3s;
+}
+.carbon-calculator-box button:hover {
+    background-color: #e0ac00;
+}
+#hasilKarbon, #keteranganKarbon {
+    padding: 15px;
+    border-radius: 8px;
+    background: #ffffff;
+    margin-top: 15px;
+}
+#hasilKarbon {
+    border: 3px solid var(--color-primary);
+}
+#keteranganKarbon {
+    border: 1px dashed #333;
+}
+
+
+/* --- FOOTER FUTURISTIK --- */
+footer {
+    padding: 50px 5%;
+    background-color: #12191e; 
+    color: #aaa;
+    font-size: 0.9rem;
+    border-top: 5px solid var(--neon-green); 
+    box-shadow: 0 -5px 20px rgba(57, 255, 20, 0.3);
+    text-align: left;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    flex-wrap: wrap;
+}
+
+.footer-column {
+    flex: 1 1 200px; 
+}
+
+.footer-column h4 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.footer-column p, .footer-column li a {
+    color: #ccc;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+.footer-column ul li a {
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+    color: var(--neon-green);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+
+
+/* --- Responsifitas --- */
+@media (max-width: 1100px) {
+    .features-grid, .wawasan-grid, .inovasi-grid {
+        gap: 20px;
+    }
+}
+@media (max-width: 900px) {
+    .hero-overlay h1 {
+        font-size: 2.5rem; 
+    }
+    .modal-content {
+        width: 95%;
+        padding: 30px;
+    }
+    .features-section h2, .wawasan-section h2, .inovasi-section h2 {
+        font-size: 2.5rem;
+    }
+    .footer-grid {
+        flex-direction: column;
+    }
+    .navbar {
+        flex-direction: column;
+        padding: 10px 5%;
+    }
+    .nav-links {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+@media (max-width: 600px) {
+    .neon-text-title {
+        font-size: 2rem;
+    }
+    .hero-overlay {
+        padding: 40px 20px;
+    }
+    .feature-card, .wawasan-card, .inovasi-card {
+        width: 100%;
+        max-width: 400px;
+    }
+    .gallery-item {
+        flex: 1 1 100%;
+    }
+    .popup-content h1 {
+        font-size: 1.8rem;
+    }
+}
